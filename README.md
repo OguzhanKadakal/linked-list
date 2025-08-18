@@ -1,1 +1,1 @@
-# linked-list
+A simple linked list implementation in JavaScript as part of [The Odin Project](https://www.theodinproject.com/) curriculum.
