@@ -116,12 +116,12 @@ class LinkedList {
   toString() {
     if (!this.head) return null;
     let current = this.head;
-    let result = '';
+    let result = "";
     while (current) {
       result += `( ${current.value} ) -> `;
       current = current.nextNode;
     }
-    result += 'null';
+    result += "null";
     return result;
   }
 
@@ -146,15 +146,26 @@ class LinkedList {
     }
     this.size++;
   }
+  // removes the node at the given index
+  removeAt(index) {
+    if (index < 0 || index >= this.size) return null;
+    let current = this.head;
+    if (index === 0) {
+      this.head = current.nextNode;
+      this.size--;
+      return current;
+    }
+    let prev = null;
+    let i = 0;
+    while (i < index) {
+      prev = current;
+      current = current.nextNode;
+      i++;
+    }
+    prev.nextNode = current.nextNode;
+    this.size--;
+    return current;
+  }
 }
 
-const list = new LinkedList();
-
-list.append(50);
-list.append(100);
-list.append(31);
-list.append(315);
-list.append(75);
-list.append(9567);
-list.insertAt(1, 3);
-console.log(list.toString());
+export { LinkedList };
